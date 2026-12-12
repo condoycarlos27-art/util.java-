@@ -1,0 +1,18 @@
+public class Ejercicio2 {
+    public static void main(String[] args) {
+        // Precios de productos del minimarket en Loja
+        double[] precios = {1.50, 2.00, 0.75, 3.20, 1.10};
+        double total = 0;
+
+        // Sumar todos los precios
+        for (int i = 0; i < precios.length; i++) {
+            total = total + precios[i];
+        }
+
+        // Calcular promedio
+        double promedio = total / precios.length;
+
+        System.out.println("Total: " + total);
+        System.out.println("Promedio: " + promedio);
+    }
+}
