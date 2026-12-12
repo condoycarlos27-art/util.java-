@@ -1,0 +1,11 @@
+public class Ejercicio5 {
+    public static void main(String[] args) {
+        // Arreglo de nombres de estudiantes
+        String[] nombres = {"Ana", "Luis", "María", "Carlos", "Sofía"};
+
+        // Mostrar uno por uno
+        for (int i = 0; i < nombres.length; i++) {
+            System.out.println("Estudiante " + (i + 1) + ": " + nombres[i]);
+        }
+    }
+}
