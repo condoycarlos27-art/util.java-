@@ -1,0 +1,29 @@
+import java.util.Scanner;
+public class Ejercicio3 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] stock = new int[8];
+        int total = 0, bajo = 0;
+        for (int i = 0; i < 8; i++) {
+            do {
+                System.out.print("Stock producto " + (i+1) + ": ");
+                stock[i] = sc.nextInt();
+            } while (stock[i] < 0);
+        }
+        for (int i = 0; i < 8; i++) {
+            total += stock[i];
+            if (stock[i] < 5) bajo++;
+        }
+        double promedio = total / 8.0;
+        int mayor = stock[0], menor = stock[0], posMayor = 0, posMenor = 0;
+        for (int i = 1; i < 8; i++) {
+            if (stock[i] > mayor) { mayor = stock[i]; posMayor = i; }
+            if (stock[i] < menor) { menor = stock[i]; posMenor = i; }
+        }
+        System.out.println("Total: " + total + ", Promedio: " + promedio + ", Stock bajo: " + bajo);
+        System.out.println("Mayor: Producto " + (posMayor+1) + " con " + mayor);
+        System.out.println("Menor: Producto " + (posMenor+1) + " con " + menor);
+        System.out.println("Reposición:");
+        for (int i = 0; i < 8; i++) if (stock[i] < 5) System.out.println(" - Producto " + (i+1) + ": " + stock[i]);
+    }
+}
