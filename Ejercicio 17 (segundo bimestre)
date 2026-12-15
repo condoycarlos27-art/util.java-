@@ -1,0 +1,19 @@
+import java.util.Scanner;
+public class Ejercicio12 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] nums = new int[12];
+        for (int i = 0; i < 12; i++) {
+            System.out.print("Número " + (i+1) + ": ");
+            nums[i] = sc.nextInt();
+        }
+        System.out.print("Número a buscar: ");
+        int buscar = sc.nextInt();
+        int cont = 0;
+        for (int i = 0; i < 12; i++) {
+            if (nums[i] == buscar) { cont++; System.out.println("Encontrado en pos " + i); }
+        }
+        if (cont == 0) System.out.println("No existe en el arreglo");
+        else System.out.println("Aparece " + cont + " veces, " + (cont*100.0/12) + "%");
+    }
+}
