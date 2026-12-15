@@ -1,0 +1,30 @@
+import java.util.Scanner;
+public class Ejercicio7 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] edades = new int[20];
+        int suma = 0, menores = 0, medio = 0, mayores = 0;
+        for (int i = 0; i < 20; i++) {
+            do {
+                System.out.print("Edad " + (i+1) + ": ");
+                edades[i] = sc.nextInt();
+            } while (edades[i] < 15 || edades[i] > 40);
+        }
+        for (int i = 0; i < 20; i++) {
+            suma += edades[i];
+            if (edades[i] < 18) menores++;
+            else if (edades[i] <= 25) medio++;
+            else mayores++;
+        }
+        // Moda
+        int moda = edades[0], maxRep = 0;
+        for (int i = 0; i < 20; i++) {
+            int cont = 0;
+            for (int j = 0; j < 20; j++) if (edades[j] == edades[i]) cont++;
+            if (cont > maxRep) { maxRep = cont; moda = edades[i]; }
+        }
+        System.out.println("Promedio: " + (suma/20.0));
+        System.out.println("<18: " + menores + ", 18-25: " + medio + ", >25: " + mayores);
+        System.out.println("Moda: " + moda + " se repite " + maxRep + " veces");
+    }
+}
