@@ -1,0 +1,25 @@
+import java.util.Scanner;
+public class Ejercicio14 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] notas = new double[10];
+        double suma = 0;
+        int invalidas = 0, correcciones = 0;
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Nota " + (i+1) + ": ");
+            notas[i] = sc.nextDouble();
+        }
+        for (int i = 0; i < 10; i++) if (notas[i] < 0 || notas[i] > 10) invalidas++;
+        for (int i = 0; i < 10; i++) {
+            while (notas[i] < 0 || notas[i] > 10) {
+                System.out.print("Nota " + (i+1) + " inválida (" + notas[i] + "). Ingrese 0-10: ");
+                notas[i] = sc.nextDouble();
+                correcciones++;
+            }
+        }
+        for (int i = 0; i < 10; i++) suma += notas[i];
+        System.out.println("Inválidas iniciales: " + invalidas);
+        System.out.println("Correcciones: " + correcciones);
+        System.out.println("Promedio final: " + (suma/10));
+    }
+}
