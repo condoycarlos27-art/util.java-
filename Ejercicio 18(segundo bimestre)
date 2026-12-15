@@ -1,0 +1,25 @@
+import java.util.Scanner;
+public class Ejercicio13 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] temp = new double[9];
+        double[] moviles = new double[7];
+        double suma = 0;
+        for (int i = 0; i < 9; i++) {
+            System.out.print("Temp día " + (i+1) + ": ");
+            temp[i] = sc.nextDouble();
+            suma += temp[i];
+        }
+        double promGeneral = suma / 9;
+        double mayorMovil = -999; int contSup = 0;
+        for (int i = 0; i < 7; i++) {
+            moviles[i] = (temp[i] + temp[i+1] + temp[i+2]) / 3;
+            System.out.println("Prom móvil días " + (i+1) + "-" + (i+3) + ": " + moviles[i]);
+            if (moviles[i] > mayorMovil) mayorMovil = moviles[i];
+            if (moviles[i] > promGeneral) contSup++;
+        }
+        System.out.println("Promedio general: " + promGeneral);
+        System.out.println("Mayor móvil: " + mayorMovil);
+        System.out.println("Móviles sobre promedio general: " + contSup);
+    }
+}
