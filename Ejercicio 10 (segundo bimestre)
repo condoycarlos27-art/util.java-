@@ -1,0 +1,33 @@
+import java.util.Scanner;
+public class Ejercicio5 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] notas = new double[15];
+        double suma = 0;
+        for (int i = 0; i < 15; i++) {
+            do {
+                System.out.print("Nota " + (i+1) + ": ");
+                notas[i] = sc.nextDouble();
+            } while (notas[i] < 0 || notas[i] > 10);
+        }
+        for (int i = 0; i < 15; i++) suma += notas[i];
+        double promInicial = suma / 15;
+        int cantRecup = 0;
+        for (int i = 0; i < 15; i++) {
+            if (notas[i] < 7) {
+                cantRecup++;
+                System.out.print("Recuperación estudiante " + (i+1) + " (actual " + notas[i] + "): ");
+                double nueva = sc.nextDouble();
+                if (nueva > notas[i]) notas[i] = nueva;
+            }
+        }
+        suma = 0; int aprobados = 0;
+        for (int i = 0; i < 15; i++) {
+            suma += notas[i];
+            if (notas[i] >= 7) aprobados++;
+        }
+        System.out.println("Promedio inicial: " + promInicial);
+        System.out.println("Deben recuperación: " + cantRecup);
+        System.out.println("Promedio final: " + (suma/15) + ", Aprobados final: " + aprobados);
+    }
+}
