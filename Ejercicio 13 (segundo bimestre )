@@ -1,0 +1,30 @@
+import java.util.Scanner;
+public class Ejercicio8 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] asist = new int[10];
+        int suma = 0, perfecta = 0, faltan = 0;
+        for (int i = 0; i < 10; i++) {
+            do {
+                System.out.print("Asistencias estudiante " + (i+1) + " (0-5): ");
+                asist[i] = sc.nextInt();
+            } while (asist[i] < 0 || asist[i] > 5);
+        }
+        for (int i = 0; i < 10; i++) {
+            suma += asist[i];
+            if (asist[i] == 5) perfecta++;
+            if (asist[i] < 3) faltan++; // faltó más de 2 días
+        }
+        double promedio = suma / 10.0;
+        int mayor = asist[0], menor = asist[0], posMayor = 0, posMenor = 0;
+        for (int i = 1; i < 10; i++) {
+            if (asist[i] > mayor) { mayor = asist[i]; posMayor = i; }
+            if (asist[i] < menor) { menor = asist[i]; posMenor = i; }
+        }
+        System.out.println("Promedio: " + promedio + " de 5");
+        System.out.println("Perfecta (5): " + perfecta + ", Faltaron >2 días: " + faltan);
+        System.out.println("Mayor: Est " + (posMayor+1) + " con " + mayor);
+        System.out.println("Menor: Est " + (posMenor+1) + " con " + menor);
+        if (promedio / 5 * 100 < 70) System.out.println("Alerta: promedio menor al 70%");
+    }
+}
