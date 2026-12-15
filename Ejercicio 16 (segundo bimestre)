@@ -1,0 +1,24 @@
+import java.util.Scanner;
+public class Ejercicio11 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] notas = new double[8];
+        for (int i = 0; i < 8; i++) {
+            System.out.print("Nota " + (i+1) + ": ");
+            notas[i] = sc.nextDouble();
+        }
+        // Burbuja
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 7 - i; j++) {
+                if (notas[j] > notas[j+1]) {
+                    double temp = notas[j]; notas[j] = notas[j+1]; notas[j+1] = temp;
+                }
+            }
+        }
+        System.out.print("Ordenado: ");
+        for (int i = 0; i < 8; i++) System.out.print(notas[i] + " ");
+        System.out.println();
+        double mediana = (notas[3] + notas[4]) / 2;
+        System.out.println("Mediana: " + mediana + ", Mín: " + notas[0] + ", Máx: " + notas[7] + ", Diferencia: " + (notas[7]-notas[0]));
+    }
+}
