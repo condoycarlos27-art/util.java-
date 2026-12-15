@@ -1,0 +1,29 @@
+import java.util.Scanner;
+public class Ejercicio6 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        double[] ventas = new double[6];
+        double total = 0;
+        int cont100 = 0;
+        for (int i = 0; i < 6; i++) {
+            System.out.print("Ventas día " + (i+1) + ": $");
+            ventas[i] = sc.nextDouble();
+        }
+        for (int i = 0; i < 6; i++) {
+            total += ventas[i];
+            if (ventas[i] > 100) cont100++;
+        }
+        double promedio = total / 6;
+        double porc = cont100 * 100.0 / 6;
+        double mayor = ventas[0], menor = ventas[0];
+        int posMayor = 0, posMenor = 0;
+        for (int i = 1; i < 6; i++) {
+            if (ventas[i] > mayor) { mayor = ventas[i]; posMayor = i; }
+            if (ventas[i] < menor) { menor = ventas[i]; posMenor = i; }
+        }
+        System.out.println("Total: $" + total + ", Promedio: $" + promedio);
+        System.out.println("Mayor día " + (posMayor+1) + ": $" + mayor);
+        System.out.println("Menor día " + (posMenor+1) + ": $" + menor);
+        System.out.println("Días >$100: " + cont100 + ", Porcentaje: " + porc + "%");
+    }
+}
