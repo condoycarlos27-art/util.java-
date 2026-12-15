@@ -1,0 +1,25 @@
+import java.util.Scanner;
+public class Ejercicio10 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int[] nums = new int[10];
+        int cantPrimos = 0, sumaPrimos = 0;
+        for (int i = 0; i < 10; i++) {
+            System.out.print("Número " + (i+1) + ": ");
+            nums[i] = sc.nextInt();
+        }
+        for (int i = 0; i < 10; i++) {
+            if (nums[i] > 1) {
+                int contador = 0;
+                for (int j = 1; j <= nums[i]; j++) if (nums[i] % j == 0) contador++;
+                if (contador == 2) {
+                    cantPrimos++; sumaPrimos += nums[i];
+                    System.out.println(nums[i] + " es primo en pos " + i);
+                }
+            }
+        }
+        System.out.println("Primos: " + cantPrimos + ", Suma: " + sumaPrimos);
+        if (cantPrimos > 5) System.out.println("Mayoría son primos");
+        else System.out.println("Mayoría NO son primos");
+    }
+}
