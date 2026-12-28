@@ -1,0 +1,19 @@
+import java.util.Scanner;
+public class Ejercicio3 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Filas: "); int m = sc.nextInt();
+        System.out.print("Columnas: "); int n = sc.nextInt();
+        double[][] A = new double[m][n];
+        for (int i = 0; i < m; i++)
+            for (int j = 0; j < n; j++) {
+                System.out.print("["+(i+1)+"]["+(j+1)+"]: ");
+                A[i][j] = sc.nextDouble();
+            }
+        for (int i = 0; i < m; i++) {
+            double suma = 0;
+            for (int j = 0; j < n; j++) suma += A[i][j];
+            System.out.println("Fila " + (i+1) + ": " + suma);
+        }
+    }
+}
