@@ -1,0 +1,36 @@
+import java.util.Scanner;
+public class Ejercicio15 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Filas de A: "); int m = sc.nextInt();
+        System.out.print("Columnas de A: "); int n = sc.nextInt();
+        System.out.print("Filas de B: "); int p = sc.nextInt();
+        System.out.print("Columnas de B: "); int q = sc.nextInt();
+        if (n != p) {
+            System.out.println("No se pueden multiplicar");
+        } else {
+            double[][] A = new double[m][n];
+            double[][] B = new double[p][q];
+            System.out.println("Matriz A");
+            for (int i = 0; i < m; i++)
+                for (int j = 0; j < n; j++) {
+                    System.out.print("A["+(i+1)+"]["+(j+1)+"]: ");
+                    A[i][j] = sc.nextDouble();
+                }
+            System.out.println("Matriz B");
+            for (int i = 0; i < p; i++)
+                for (int j = 0; j < q; j++) {
+                    System.out.print("B["+(i+1)+"]["+(j+1)+"]: ");
+                    B[i][j] = sc.nextDouble();
+                }
+            for (int i = 0; i < m; i++) {
+                for (int j = 0; j < q; j++) {
+                    double suma = 0;
+                    for (int k = 0; k < n; k++) suma += A[i][k] * B[k][j];
+                    System.out.print(suma + "\t");
+                }
+                System.out.println();
+            }
+        }
+    }
+}
