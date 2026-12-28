@@ -1,0 +1,25 @@
+import java.util.Scanner;
+public class Ejercicio16 {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Filas: "); int m = sc.nextInt();
+        System.out.print("Columnas: "); int n = sc.nextInt();
+        double[][] A = new double[m][n];
+        for (int i = 0; i < m; i++)
+            for (int j = 0; j < n; j++) {
+                System.out.print("["+(i+1)+"]["+(j+1)+"]: ");
+                A[i][j] = sc.nextDouble();
+            }
+        System.out.print("Fila 1: "); int f1 = sc.nextInt() - 1;
+        System.out.print("Fila 2: "); int f2 = sc.nextInt() - 1;
+        for (int j = 0; j < n; j++) {
+            double aux = A[f1][j];
+            A[f1][j] = A[f2][j];
+            A[f2][j] = aux;
+        }
+        for (int i = 0; i < m; i++) {
+            for (int j = 0; j < n; j++) System.out.print(A[i][j] + "\t");
+            System.out.println();
+        }
+    }
+}
